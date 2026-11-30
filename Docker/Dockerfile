@@ -21,6 +21,7 @@
 # ---------------------------------------------------------------------------
 
 # Vérification de plateforme : échoue explicitement si on n'est pas sur Windows
+# 11.0.100-windowsservercore-ltsc2025
 FROM --platform=windows/amd64 mcr.microsoft.com/dotnet/sdk:10.0.404-windowsservercore-ltsc2025 AS base
 
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
@@ -54,4 +55,4 @@ COPY eng/ eng/
 RUN dotnet restore DiploWalker.slnx
 
 ENTRYPOINT ["pwsh", "-File", "./pipeline.ps1"]
-CMD ["-DoTests", "-NoSignTests"]
+CMD ["-DoTests"]

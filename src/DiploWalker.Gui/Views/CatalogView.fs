@@ -19,9 +19,9 @@ type CatalogView() as this =
     let statusText = TextBlock()
 
     let buildUI() =
-        searchBox.Watermark <- "Rechercher une image..."
+        searchBox.PlaceholderText <- "Rechercher une image..."
         searchBtn.Content <- "Rechercher"
-        registryBox.Watermark <- "docker.io, quay.io, ghcr.io, mcr.microsoft.com"
+        registryBox.PlaceholderText <- "docker.io, quay.io, ghcr.io, mcr.microsoft.com"
 
         stackTop.Orientation <- Orientation.Horizontal
         stackTop.Spacing <- 8
