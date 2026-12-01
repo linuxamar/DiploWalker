@@ -24,4 +24,4 @@ jobs:
         run: docker run --rm diplowalker-tests
 
       - name: Run tests with pipeline (alternative)
-        run: docker run --rm diplowalker-tests ./pipeline.ps1 -DoTests -NoSignTests
+        run: docker run --rm diplowalker-tests -DoTests -NoSignTests
