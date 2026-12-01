@@ -12,7 +12,7 @@
 
     Prérequis :
       - Windows Server 2016+ ou Windows 10/11
-      - .NET 10 Runtime installé
+      - .NET 11 Runtime installé
       - Droits administrateur (pour l'installation)
       - Fichier Diplo-Setup-*-x64.exe disponible
 
@@ -80,13 +80,13 @@ if (-not $isAdmin) {
 }
 Write-Ok "Droits administrateur confirmés"
 
-# Vérifier .NET 10
+# Vérifier .NET 11
 $dotnetVersion = try { & dotnet --version 2>$null } catch { "" }
-if ($dotnetVersion -match "^10\.") {
+if ($dotnetVersion -match "^11\.") {
     Write-Ok ".NET $dotnetVersion détecté"
 } else {
-    Write-Fail ".NET 10 non trouvé (version: $dotnetVersion)"
-    Write-Info "Installez .NET 10 depuis https://dotnet.microsoft.com/download"
+    Write-Fail ".NET 11 non trouvé (version: $dotnetVersion)"
+    Write-Info "Installez .NET 11 depuis https://dotnet.microsoft.com/download"
     exit 1
 }
 

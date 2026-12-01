@@ -7,7 +7,7 @@ du projet DiploWalker dans un conteneur Windows, compatible **Docker Desktop (mo
 
 | Fichier                    | Description                                                      |
 | -------------------------- | ---------------------------------------------------------------- |
-| `Dockerfile`               | Image Windows avec .NET 10 SDK, PowerShell 7, Git LFS           |
+| `Dockerfile`               | Image Windows avec .NET 11 SDK, PowerShell 7, Git LFS           |
 | `docker-compose.yml`       | Service `diplowalker-tests` pour `docker compose`               |
 | `run-tests-in-docker.ps1`  | Script PowerShell d'entrée (appelle `pipeline.ps1`)             |
 | `run-tests-in-docker.sh`   | Script shell d'entrée (appelle `pipeline.ps1` via `pwsh`)       |
@@ -18,7 +18,7 @@ du projet DiploWalker dans un conteneur Windows, compatible **Docker Desktop (mo
 - **Docker Desktop sur Windows** avec le mode **Windows containers** activé
 - Ou un **runner Windows** en CI (GitHub Actions `windows-latest`, Azure DevOps, etc.)
 
-> ⚠️ **Important** : Ce Dockerfile utilise une image de base Windows (`mcr.microsoft.com/dotnet/sdk:10.0-windowsservercore-ltsc2022`). Il **ne peut pas** être construit sur un démon Docker Linux (ex: `podman-machine-default`, Docker Desktop Linux, CI Linux). Le build échouera avec `InvalidBaseImagePlatform`.
+> ⚠️ **Important** : Ce Dockerfile utilise une image de base Windows (`mcr.microsoft.com/dotnet/sdk:11.0-windowsservercore-ltsc2025`). Il **ne peut pas** être construit sur un démon Docker Linux (ex: `podman-machine-default`, Docker Desktop Linux, CI Linux). Le build échouera avec `InvalidBaseImagePlatform`.
 
 ## Build
 

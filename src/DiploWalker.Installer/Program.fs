@@ -150,7 +150,7 @@ let main argv =
             printfn ""
             printfn "Prérequis:"
             printfn "  - Windows Server (2016 ou plus récent)"
-            printfn "  - .NET 10 Runtime"
+            printfn "  - .NET 11 Runtime"
             printfn "  - Droits administrateur"
             printfn "  - PAS de virtualisation requise (isolation process uniquement)"
             printfn ""

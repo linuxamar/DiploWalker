@@ -118,7 +118,7 @@ seule commande :
 
 Le script effectue :
 
-1. Vérification des prérequis (administrateur, .NET 10, installeur)
+1. Vérification des prérequis (administrateur, .NET 11, installeur)
 2. Installation des services (si non déjà installés)
 3. Démarrage des services Diplo
 4. Téléchargement de l'image ServerCode
@@ -162,16 +162,16 @@ pour créer les services Windows et modifier le PATH.
 # Relancer PowerShell en tant qu'administrateur
 ```
 
-#### « .NET 10 non trouvé »
+#### « .NET 11 non trouvé »
 
-Diplo nécessite le runtime .NET 10 (pas le SDK, sauf pour compiler).
+Diplo nécessite le runtime .NET 11 (pas le SDK, sauf pour compiler).
 
 ```powershell
 # Vérifier la version installée
 dotnet --list-runtimes
 
 # Si absent, télécharger depuis :
-# https://dotnet.microsoft.com/download/dotnet/10.0
+# https://dotnet.microsoft.com/download/dotnet/11.0
 ```
 
 #### « NSIS (makensis) introuvable »

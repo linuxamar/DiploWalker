@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 # Ce Dockerfile permet de lancer les tests unitaires du projet DiploWalker
 # dans un conteneur Windows. Il utilise :
-#   - .NET 10 SDK (requis par global.json) sur Windows Server Core
+#   - .NET 11 SDK (requis par global.json) sur Windows Server Core
 #   - PowerShell 7 (pwsh) pour exécuter pipeline.ps1
 #   - Git LFS (requis par le projet : .gitattributes utilise LFS)
 #   - Les outils de build : dotnet-build-server shutdown, etc.
@@ -22,7 +22,7 @@
 
 # Vérification de plateforme : échoue explicitement si on n'est pas sur Windows
 # 11.0.100-windowsservercore-ltsc2025
-FROM --platform=windows/amd64 mcr.microsoft.com/dotnet/sdk:10.0.404-windowsservercore-ltsc2025 AS base
+FROM --platform=windows/amd64 mcr.microsoft.com/dotnet/sdk:11.0.100-windowsservercore-ltsc2025 AS base
 
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \

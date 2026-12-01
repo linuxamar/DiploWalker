@@ -128,7 +128,7 @@ DiploWalker est composé de quatre services principaux communiquant via gRPC :
 
 ## Stack technique
 
-- **Runtime** : .NET 10, F#
+- **Runtime** : .NET 11, F#
 - **Communication** : gRPC
 - **Conteneurs** : containerd (1.6.x LTS pour WS2016, 1.7.x pour WS2019+)
 - **Réseau** : Plugins CNI Microsoft + standards (bridge, host-local, portmap)
@@ -157,7 +157,7 @@ Le choix de l'image de base Windows est crucial pour le fonctionnement de DiploW
 | **containerd / conteneurs Windows**      | ✅ Complet                                                                                                                                           | ✅ Complet                                                                                                                                                                                                                                                                               |
 | **Poids de l'image**                     | ~2 Go (compressé)                                                                                                                                    | ~175 Mo (compressé)                                                                                                                                                                                                                                                                      |
 | **.NET Framework traditionnel**          | ✅ Supporté                                                                                                                                          | ❌ Non disponible                                                                                                                                                                                                                                                                        |
-| **.NET Core / .NET 10 (self-contained)** | ✅ Supporté                                                                                                                                          | ✅ Supporté                                                                                                                                                                                                                                                                              |
+| **.NET Core / .NET 11 (self-contained)** | ✅ Supporté                                                                                                                                          | ✅ Supporté                                                                                                                                                                                                                                                                              |
 | **PowerShell**                           | ✅ Disponible                                                                                                                                        | ❌ Non inclus par défaut                                                                                                                                                                                                                                                                 |
 
 ### Recommandation
@@ -181,7 +181,7 @@ Le choix de l'image de base Windows est crucial pour le fonctionnement de DiploW
 ### Prérequis
 
 - Windows Server 2016 ou plus récent (Server Core recommandé)
-- .NET 10 Runtime
+- .NET 11 Runtime
 - Droits administrateur
 - Aucune virtualisation requise (isolation process uniquement, pas de Hyper-V)
 

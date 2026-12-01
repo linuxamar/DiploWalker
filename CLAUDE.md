@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-10 projets source (.NET 10, F#) + 10 projets de test :
+10 projets source (.NET 11, F#) + 10 projets de test :
 
 | Projet             | Rôle                                                                                                                                                                                                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -53,14 +53,14 @@ Les modules suivants ont été extraits du code dupliqué et centralisés dans D
 
 ## Stack
 
-- **.NET 10** (`dotnet 10.0.400` installé localement).
-- Solution : **`DiploWalker.slnx`** (format XML compact .NET 10).
+- **.NET 11** (`dotnet 11.0.100` installé localement).
+- Solution : **`DiploWalker.slnx`** (format XML compact .NET 11).
 - Orientation **100 % F#** (services, drivers, CLI et gRPC en code-first protobuf-net).
 - **Tests** : xUnit v4 + FsUnit.xUnit — **1 441** tests au total sur Windows (1 440 réussis ; 1 ignoré dans `DiploWalker.Disk.Tests` faute de privilège de création de liens symboliques NTFS). Aucun test ne porte actuellement le trait `Platform=Windows`.
 
 ## Consignes impératives pour les agents
 
-- **La solution est `DiploWalker.slnx`** (formate XML compact .NET 10). Construire et tester toujours via `dotnet build DiploWalker.slnx` et `.\pipeline.ps1 -DoTests` — il n'existe pas de `DiploWalker.sln`.
+- **La solution est `DiploWalker.slnx`** (formate XML compact .NET 11). Construire et tester toujours via `dotnet build DiploWalker.slnx` et `.\pipeline.ps1 -DoTests` — il n'existe pas de `DiploWalker.sln`.
 - **Suivre impérativement TOUTES les compétences dotnet** chargées (dont `dotnet-practices` et `dotnet-code-review`) à chaque écriture, modification ou relecture de code .NET : aucune exception pour une édition rapide ou un patch supposé banal.
 
 ### Tests du helper de credentials (ne pas passer par le lanceur)
