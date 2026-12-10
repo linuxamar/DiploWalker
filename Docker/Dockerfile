@@ -30,6 +30,12 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     COMPLUS_EnableSSE3=1 \
     DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 
+# Configuration TLS/SSL pour éviter les erreurs de certificat lors du restore NuGet
+# Force TLS 1.2+ et met à jour les certificats racine Windows
+RUN powershell -Command "$ErrorActionPreference = 'Stop'; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; Write-Host 'TLS 1.2 enabled'" \
+    && powershell -Command "Add-Type -AssemblyName System.Security; [System.Security.Cryptography.X509Certificates.X509Store]::new('Root', 'LocalMachine').Open('ReadWrite').Close()" \
+    && powershell -Command "certutil -generateSSTFromWU roots.sst 2>$null; $store = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root','LocalMachine'); $store.Open('ReadWrite'); $certs = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new(); $certs.Import('roots.sst'); $store.AddRange($certs); $store.Close(); Remove-Item roots.sst -ErrorAction SilentlyContinue; Write-Host 'Root certificates updated from Windows Update'"
+
 # PowerShell 7 est déjà inclus dans l'image Windows Server Core avec .NET SDK
 # Git et Git LFS — requis par le projet (.gitattributes utilise LFS)
 RUN powershell -Command "$ErrorActionPreference = 'Stop'; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; Invoke-WebRequest -Uri 'https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-windows-amd64-v3.5.1.zip' -OutFile 'C:\git-lfs.zip'; Expand-Archive -Path 'C:\git-lfs.zip' -DestinationPath 'C:\git-lfs' -Force; $gitLfs = Get-ChildItem -Path 'C:\git-lfs' -Filter 'git-lfs.exe' -Recurse | Select-Object -First 1; if (-not $gitLfs) { throw 'git-lfs.exe was not found in the downloaded archive' }; $gitCmd = (Get-Command git.exe -ErrorAction Stop).Source; Copy-Item $gitLfs.FullName (Join-Path (Split-Path $gitCmd) 'git-lfs.exe') -Force; Remove-Item 'C:\git-lfs.zip'" \

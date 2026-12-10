@@ -41,6 +41,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Configuration TLS 1.2+ pour éviter les erreurs SSL lors des opérations réseau
+# (dotnet restore, téléchargements, etc.) dans les conteneurs Windows
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+
 # Encodage UTF-8 de la sortie console : les accents français (é, è, ✓, ═…)
 # restent lisibles dans Windows Terminal et les journaux capturés,
 # quelle que soit la page de codes OEM (CP850/CP437) par défaut.
