@@ -26,7 +26,7 @@ Set-Content -Path $nugetConfigPath -Value $nugetConfig -Encoding UTF8
 [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
 # Forcer .NET à utiliser les certificats racine du système (Schannel)
 [System.Net.ServicePointManager]::ServerCertificateValidationCallback = { $true }
-[System.Net.Security.SslStream]::DefaultPolicy = [System.Security.Authentication.SslProtocols]::Tls12
+# [System.Net.Security.SslStream]::DefaultPolicy = [System.Security.Authentication.SslProtocols]::Tls12
 
 # Debug: afficher le contenu écrit
 Write-Host "=== Contenu du NuGet.Config écrit ==="
