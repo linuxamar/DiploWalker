@@ -62,7 +62,8 @@ COPY pipeline.ps1 .
 COPY Docker/ Docker/
 COPY eng/ eng/
 
-RUN dotnet restore DiploWalker.slnx
+# Restauration NuGet avec retry pour gérer les problèmes de réseau transitoires
+RUN powershell -Command "$ErrorActionPreference = 'Stop'; for ($i=1; $i -le 3; $i++) { try { dotnet restore DiploWalker.slnx; break } catch { if ($i -eq 3) { throw } Write-Host \"Restore failed, retry $i/3...\"; Start-Sleep -Seconds 10 } }"
 
 ENTRYPOINT ["pwsh", "-File", "./pipeline.ps1"]
 CMD ["-DoTests"]

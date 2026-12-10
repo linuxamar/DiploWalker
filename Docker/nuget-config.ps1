@@ -1,5 +1,5 @@
 ﻿# NuGet configuration script for Docker Windows containers
-# Crée un fichier NuGet.Config forcé en TLS 1.2+
+# Crée un fichier NuGet.Config forcé en TLS 1.2+ avec retry et timeout
 
 $nugetConfigPath = Join-Path $env:APPDATA "NuGet\NuGet.Config"
 
@@ -10,6 +10,10 @@ $nugetConfig = @"
     <clear />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
+  <config>
+    <add key="http_timeout" value="300" />
+    <add key="signatureValidationMode" value="accept" />
+  </config>
 </configuration>
 "@
 
@@ -36,3 +40,4 @@ Write-Host "=== Fin du contenu ==="
 Write-Host "NuGet config créé : $nugetConfigPath"
 Write-Host "TLS 1.2 forcé pour NuGet"
 Write-Host "Certificats système configurés"
+Write-Host "Timeout HTTP: 300s"
