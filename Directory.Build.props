@@ -14,6 +14,12 @@
       la version SDK et la version NuGet 11.0.101).
     -->
     <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+      <!--
+        Supprime l'avertissement NETSDK1188 (locales non reconnues dans les
+        packages FSharp.Core et Microsoft.Testing.Platform) — problème connu
+        upstream, ne reflète pas un défaut du code Diplo.
+      -->
+      <NoWarn>$(NoWarn);NETSDK1188</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup>
