@@ -28,13 +28,17 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
     DOTNET_NOLOGO=1 \
     COMPLUS_EnableSSE3=1 \
-    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 \
+    NuGet_ForceTls12=true
 
 # Configuration TLS/SSL pour éviter les erreurs de certificat lors du restore NuGet
-# Force TLS 1.2+ et met à jour les certificats racine Windows
-RUN powershell -Command "$ErrorActionPreference = 'Stop'; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; Write-Host 'TLS 1.2 enabled'" \
-    && powershell -Command "Add-Type -AssemblyName System.Security; [System.Security.Cryptography.X509Certificates.X509Store]::new('Root', 'LocalMachine').Open('ReadWrite').Close()" \
-    && powershell -Command "certutil -generateSSTFromWU roots.sst 2>$null; $store = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root','LocalMachine'); $store.Open('ReadWrite'); $certs = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new(); $certs.Import('roots.sst'); $store.AddRange($certs); $store.Close(); Remove-Item roots.sst -ErrorAction SilentlyContinue; Write-Host 'Root certificates updated from Windows Update'"
+# Force TLS 1.2+ . Le framework .NET 11 utilise TLS 1.2 par défaut.
+
+# Configuration NuGet forcée TLS 1.2+ via fichier de configuration
+# Utilisation d'un script temporaire pour éviter les problèmes d'expansion de variable dans Docker
+COPY Docker/nuget-config.ps1 .
+RUN powershell -Command "& './nuget-config.ps1'"
+RUN powershell -Command "$ErrorActionPreference = 'Stop'; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; Write-Host 'TLS 1.2 enabled'"
 
 # PowerShell 7 est déjà inclus dans l'image Windows Server Core avec .NET SDK
 # Git et Git LFS — requis par le projet (.gitattributes utilise LFS)
